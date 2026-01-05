@@ -1,0 +1,36 @@
+.list-books ul{
+  list-style:none; 
+  padding:0; 
+  margin:0;
+}
+
+.list-books li{
+  display:flex; 
+  justify-content:space-between; 
+  align-items:flex-start; 
+  padding:18px; 
+  border-radius:12px; 
+  margin-bottom:16px; 
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); 
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+.list-books .book-info{
+  flex:1;
+}
+
+.list-books .book-title{
+  display:block;
+  font-size:1.2rem;
+  margin-bottom:4px;
+}
+
+.list-books .book-author{
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+.list-books .actions{
+  display:flex;
+  gap:8px;
+}

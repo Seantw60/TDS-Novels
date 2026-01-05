@@ -1,0 +1,218 @@
+:root{
+  /* Dark theme defaults */
+  --bg:#0b0f18; /* page background */
+  --card:#0f1724; /* surface */
+  --muted:#98a0b3; /* subdued text */
+  --accent:#7c5cff; /* purple accent */
+  --accent-2:#ffca3a; /* warm yellow */
+  --danger:#ff6b6b;
+  --radius:10px;
+  --max-width:1000px;
+  --glass: rgba(255,255,255,0.03);
+  --header-height:72px;
+  --page-padding:28px;
+}
+
+
+body{
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; 
+  background:var(--bg); 
+  margin:0; 
+  color:#e6eef8
+}
+
+/* Fixed full-width header */
+header.app-header{
+  position:fixed;
+  left:0;
+  right:0;
+  top:0;
+  height:var(--header-height);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px calc(var(--page-padding));
+  z-index:1000;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(4px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.app-header h1{
+  margin:0; 
+  font-size:1.35rem; 
+  color:#ffffff
+}
+.app-header nav .nav-btn{
+  background:transparent; 
+  border:1px solid transparent; 
+  padding:8px 12px; 
+  border-radius:8px; 
+  cursor:pointer; 
+  font-weight:600; 
+  color:#ffffff;
+  margin-right: 8px;
+}
+.app-header nav .nav-btn:hover{
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))
+}
+.app-header nav .nav-btn[disabled]{
+  opacity:.5; 
+  cursor:not-allowed
+}
+
+/* push content down so it isn't hidden under header */
+body{
+  padding-top:var(--header-height)
+}
+
+/* make the app take full width and avoid being too narrow */
+.app-root{
+  max-width:none; 
+  width:100%; 
+  padding:calc(var(--page-padding) + 8px) var(--page-padding)
+}
+
+/* Main layout: single-column centered with constrained width */
+main.app-main{
+  margin:18px auto 0 auto;
+  display:block;
+  max-width:100%;
+  width: 100%;
+  padding:0 18px;
+}
+
+.content-area{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:0 8px 24px rgba(2,6,23,0.6);
+  width:100%;
+  max-width:760px;
+  margin:0 auto 20px 160px;
+}
+
+.side-area{
+  width:100%;
+  max-width:760px;
+  margin:0 auto 40px auto;
+  background:transparent;
+}
+
+.list-books ul{list-style:none; padding:0; margin:0}
+.list-books li{display:flex; justify-content:space-between; align-items:flex-start; padding:18px; border-radius:12px; margin-bottom:16px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.02)}
+.list-books strong{display:block}
+.list-books small{color:var(--muted)}
+.list-actions button{margin-left:8px}
+
+.book-details pre{
+  white-space:pre-wrap; 
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); 
+  padding:20px; 
+  border-radius:12px
+}
+
+
+.demonic-theme .reader{
+  background:linear-gradient(180deg, rgba(122,44,255,0.1), rgba(0,0,0,0.2));
+}
+
+.demonic-theme .reader .content{
+  background:#1a1a1a;
+  color:#ffffff;
+  border:1px solid var(--accent);
+  box-shadow:0 0 20px rgba(255,221,85,0.1);
+}
+
+
+
+.library ul{list-style:none; padding:0}
+
+/* Admin styles */
+.admin-form label{font-weight:600; display:block; margin-bottom:6px}
+.admin-form input[type=text], .admin-form textarea{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); margin-bottom:10px; background:transparent; color:#e6eef8}
+.admin-form .pending-chapters{background:transparent; padding:12px; border-radius:10px}
+
+/* Center admin UI and constrain width for readability */
+/* Admin form layout and form row helpers */
+.admin-form{
+  max-width:760px; 
+  margin:18px auto; 
+  padding:8px
+}
+
+.admin-form .admin-controls{
+  display:flex; 
+  gap:12px; 
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.form-row{
+  display:flex; 
+  gap:12px;
+  margin-bottom:16px;
+  align-items:flex-start;
+}
+
+.form-row .field{
+  flex:1;
+  min-width:0; /* prevent flex items from overflowing */
+}
+
+.form-row .field label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+.form-row .field input,
+.form-row .field textarea{
+  width:100%;
+  padding:12px;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:inherit;
+}
+
+.form-row .field-fixed{
+  flex:0 0 auto; /* don't grow or shrink */
+}
+
+.btn{background:var(--accent); color:#ffffff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer}
+.btn.secondary{background:transparent; color:var(--accent); border:1px solid rgba(255,255,255,0.04)}
+.btn.danger{background:var(--danger); color:#ffffff}
+
+@media (max-width:900px){
+  /* keep stacked layout on small screens */
+  .app-header{flex-direction:row; align-items:center}
+  .app-root{padding:12px}
+  body{padding-top:64px}
+}
+
+/* demonic theme override for the special book */
+.demonic-theme{ --accent: #ffdd55; --accent-2: #7a2cff; background: linear-gradient(180deg,#120018 0%, #1a002a 60%); }
+.demonic-theme .app-header h1{ color:var(--accent); }
+.demonic-theme .content-area, .demonic-theme .side-area, .demonic-theme .side-overview{ background: linear-gradient(180deg, rgba(122,44,255,0.06), rgba(0,0,0,0.12)); border:1px solid rgba(255,255,255,0.02)}
+
+/* small helpers */
+.muted{color:var(--muted)}
+
+.read-the-docs{color:var(--muted)}
+
+.side-overview {
+  padding: 12px;
+}
+
+.quick-library-actions {
+  margin-top: 8px;
+}
+
+.form-section{
+  margin:24px 0;
+  padding:12px;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,0.02);
+}
+

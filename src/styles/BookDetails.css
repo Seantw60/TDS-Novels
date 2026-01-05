@@ -1,0 +1,33 @@
+.book-details pre{
+  white-space:pre-wrap; 
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); 
+  padding:20px; 
+  border-radius:12px;
+}
+
+.book-details .back-button{
+  margin-bottom:16px;
+}
+
+.book-details .title{
+  margin:0 0 16px 0;
+  font-size:2rem;
+  color:var(--accent-2);
+}
+
+.book-details .author{
+  color:var(--muted);
+  font-size:1.1rem;
+  margin-bottom:24px;
+}
+
+.book-details .synopsis{
+  margin-bottom:32px;
+  line-height:1.6;
+}
+
+.book-details .actions{
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+}
